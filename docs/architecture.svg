@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order placement</title>
+  <desc id="desc">Browser, Express server, four routers, ten library modules, configuration and JSON storage. A numbered sequence traces a successful order. Amber highlights inventory and only the cancel function in orders.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#527484"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #173042; font-size: 14px; }
+      .title { font-size: 34px; font-weight: 750; }
+      .section { font-size: 18px; font-weight: 750; }
+      .label { font-size: 15px; font-weight: 700; }
+      .sub { fill: #405868; font-size: 13px; }
+      .panel { fill: #fff; stroke: #d3e0e6; }
+      .node { fill: #edf5f8; stroke: #c4d7e0; }
+      .focus { fill: #fff1d5; stroke: #c98325; }
+      .focusText { fill: #753f09; font-weight: 700; }
+      .edge { fill: none; stroke: #527484; stroke-width: 1.6; marker-end: url(#arrow); }
+      .number { fill: #12655f; }
+      .digit { fill: #fff; font-weight: 750; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f4f8f9"/>
+  <text x="30" y="51" class="title">ShopLedger</text>
+  <text x="31" y="75" class="sub">Point of sale, Khata credit and GST invoicing</text>
+
+  <rect x="30" y="98" width="625" height="620" rx="18" class="panel"/>
+  <text x="50" y="128" class="section">Architecture</text>
+
+  <rect x="50" y="145" width="255" height="54" rx="8" class="node"/>
+  <text x="64" y="167" class="label">Browser UI · public/</text>
+  <text x="64" y="186" class="sub">index.html · js/app.js · css/style.css</text>
+  <path d="M305 172H355" class="edge"/>
+  <rect x="355" y="145" width="280" height="54" rx="8" class="node"/>
+  <text x="369" y="167" class="label">server.js</text>
+  <text x="369" y="186" class="sub">Static UI, JSON API and invoice route</text>
+  <path d="M495 199V223" class="edge"/>
+
+  <rect x="50" y="224" width="585" height="102" rx="8" class="node"/>
+  <text x="64" y="247" class="label">routes/ · mounted at /api</text>
+  <text x="64" y="273">orders.js</text>
+  <text x="179" y="273" class="sub">Place, list and cancel orders</text>
+  <text x="64" y="306">products.js</text>
+  <text x="179" y="306" class="sub">Catalog and coupons</text>
+  <text x="356" y="273">customers.js</text>
+  <text x="463" y="273" class="sub">Khata and settlements</text>
+  <text x="356" y="306">reports.js</text>
+  <text x="463" y="306" class="sub">Reports, preview, export</text>
+  <path d="M342 326V352" class="edge"/>
+
+  <rect x="50" y="353" width="585" height="250" rx="8" class="node"/>
+  <text x="64" y="378" class="label">lib/ · application logic and storage</text>
+  <rect x="63" y="390" width="275" height="32" rx="6" class="focus"/>
+  <text x="72" y="411" class="focusText">inventory.js</text>
+  <text x="176" y="411" class="sub">Check, deduct, release</text>
+  <text x="72" y="450">orders.js</text>
+  <text x="148" y="450" class="sub">Add, get, list</text>
+  <rect x="246" y="431" width="82" height="27" rx="6" class="focus"/>
+  <text x="257" y="450" class="focusText">cancel()</text>
+  <text x="72" y="486">pricing.js</text>
+  <text x="176" y="486" class="sub">Checkout totals</text>
+  <text x="72" y="525">coupons.js</text>
+  <text x="176" y="525" class="sub">Discount eligibility</text>
+  <text x="72" y="565">tax.js</text>
+  <text x="176" y="565" class="sub">GST rates and split</text>
+
+  <text x="365" y="411">ledger.js</text>
+  <text x="460" y="411" class="sub">Khata balances</text>
+  <text x="365" y="450">invoice.js</text>
+  <text x="460" y="450" class="sub">Printable HTML</text>
+  <text x="365" y="486">reports.js</text>
+  <text x="460" y="486" class="sub">GST reconciliation</text>
+  <text x="365" y="525">dates.js</text>
+  <text x="460" y="525" class="sub">Dates and filter keys</text>
+  <rect x="353" y="544" width="269" height="40" rx="6" class="panel"/>
+  <text x="365" y="569">store.js</text>
+  <text x="460" y="569" class="sub">Read, write, audit</text>
+
+  <path d="M184 636V604" class="edge" stroke-dasharray="4 4"/>
+  <path d="M487 585V635" class="edge"/>
+  <rect x="50" y="636" width="275" height="63" rx="8" class="node"/>
+  <text x="64" y="660" class="label">config.js</text>
+  <text x="64" y="680" class="sub">Server settings and business rules</text>
+  <rect x="353" y="636" width="282" height="63" rx="8" class="node"/>
+  <text x="367" y="660" class="label">data/db.json</text>
+  <text x="367" y="680" class="sub">Products, orders, Khata, audit and IDs</text>
+
+  <rect x="675" y="98" width="495" height="620" rx="18" class="panel"/>
+  <text x="696" y="128" class="section">Placing an order</text>
+  <path d="M708 157V584" stroke="#9fbebc" stroke-width="2"/>
+  <g>
+    <circle cx="708" cy="157" r="13" class="number"/><text x="708" y="162" class="digit">1</text>
+    <text x="734" y="156" class="label">Submit checkout</text>
+    <text x="734" y="176" class="sub">public/js/app.js → POST /api/orders</text>
+
+    <circle cx="708" cy="218" r="13" class="number"/><text x="708" y="223" class="digit">2</text>
+    <text x="734" y="217" class="label">Read data and resolve items</text>
+    <text x="734" y="237" class="sub">routes/orders.js calls store.read() and inventory.find()</text>
+
+    <circle cx="708" cy="279" r="13" class="number"/><text x="708" y="284" class="digit">3</text>
+    <text x="734" y="278" class="label">Check sellable stock</text>
+    <text x="734" y="298" class="sub">inventory.check() rejects qty ≥ max(0, stock − reserved)</text>
+
+    <circle cx="708" cy="340" r="13" class="number"/><text x="708" y="345" class="digit">4</text>
+    <text x="734" y="339" class="label">Price the order</text>
+    <text x="734" y="359" class="sub">coupons.validate() if supplied, then pricing.computeTotals()</text>
+
+    <circle cx="708" cy="401" r="13" class="number"/><text x="708" y="406" class="digit">5</text>
+    <text x="734" y="400" class="label">Charge Khata if selected</text>
+    <text x="734" y="420" class="sub">ledger.chargeOrderToKhata() checks credit and updates balance</text>
+
+    <circle cx="708" cy="462" r="13" class="number"/><text x="708" y="467" class="digit">6</text>
+    <text x="734" y="461" class="label">Deduct physical stock</text>
+    <text x="734" y="481" class="sub">inventory.reserve() subtracts qty from stock by item.id</text>
+
+    <circle cx="708" cy="523" r="13" class="number"/><text x="708" y="528" class="digit">7</text>
+    <text x="734" y="522" class="label">Add the order and audit entry</text>
+    <text x="734" y="542" class="sub">orders.add() assigns the ID, then store.appendAudit() logs it</text>
+
+    <circle cx="708" cy="584" r="13" class="number"/><text x="708" y="589" class="digit">8</text>
+    <text x="734" y="583" class="label">Persist and respond</text>
+    <text x="734" y="603" class="sub">store.write() saves data/db.json, then the route returns HTTP 201</text>
+  </g>
+  <rect x="696" y="627" width="453" height="72" rx="8" class="panel"/>
+  <text x="710" y="649" class="focusText">Cancellation · orders.cancel() → inventory.release()</text>
+  <text x="710" y="670" class="sub">release() uses item.productId, but saved lines use item.id.</text>
+  <text x="710" y="688" class="sub">It skips those lines, so physical stock stays deducted.</text>
+
+  <rect x="32" y="748" width="19" height="17" rx="3" class="focus"/>
+  <text x="61" y="762">Ticket scope</text>
+  <circle cx="190" cy="756" r="10" class="number"/>
+  <text x="209" y="762">Order placement step</text>
+  <path d="M389 756H424" class="edge"/>
+  <text x="435" y="762">Request or data access</text>
+  <path d="M632 756H667" class="edge" stroke-dasharray="4 4"/>
+  <text x="678" y="762">Configuration</text>
+</svg>
